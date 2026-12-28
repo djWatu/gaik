@@ -266,6 +266,7 @@
             const db = getDatabase(app);
             document.querySelectorAll('.location-btn').forEach(btn => btn.addEventListener('click', () => {
                 currentLocation = btn.dataset.location;
+                employees = employeesByLocation[currentLocation];
                 document.getElementById('location-screen').style.display = 'none';
                 document.getElementById('schedule-screen').style.display = 'flex';
                 loadMonthData();
@@ -276,7 +277,12 @@
                 document.getElementById('location-screen').style.display = 'flex';
             });
 
-            const employees = ["Karolina Wicik", "Wiktoria Tomanek", "Luiza Miśta", "Klaudia Fuss", "Julia Bil"];
+            const employeesByLocation = {
+                bytom: ["Karolina Wicik", "Wiktoria Tomanek", "Luiza Miśta", "Klaudia Fuss", "Julia Bil"],
+                gliwice: ["Ania Biskup-Liptak", "Julia Dąbek", "Alicja Wojnowska", "Roksana Wilczek", "Kasia Markefka", "Magdalena Dobrowolska"],
+                zabrze: ["Agnieszka Kotlorz", "Natalia Cieślik", "Miriam Drazyk"]
+            };
+            let employees = employeesByLocation.bytom;
             const daysOfWeekNames = ["Nd", "Pn", "Wt", "Śr", "Cz", "Pt", "Sb"];
             
             let currentLocation = 'bytom';
