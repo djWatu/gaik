@@ -317,7 +317,7 @@
 
         onAuthStateChanged(auth, user => {
             // Uprawnienia edycyjne dodatkowo wymuszają reguły bazy po UID.
-            isAdmin = !!user && ["karolina@gaik.local", "anna@gaik.local"].includes((user.email || "").toLowerCase());
+            isAdmin = !!user && ["k.wicik@gaik.edu.pl", "a.biskup-liptak@gaik.edu.pl"].includes((user.email || "").toLowerCase());
             updatePermissions();
         });
 
